@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Activity Log - Vodacom Command Center</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#e60000",
+              "background-light": "#f8f5f5",
+              "background-dark": "#230f0f",
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            font-size: 24px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col">
+<!-- Top App Bar -->
+<header class="sticky top-0 z-10 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm shadow-sm dark:shadow-black/20">
+<div class="flex h-16 items-center px-4 justify-between">
+<div class="text-gray-800 dark:text-gray-200 flex size-12 shrink-0 items-center">
+<span class="material-symbols-outlined">menu</span>
+</div>
+<h1 class="text-lg font-bold text-gray-900 dark:text-white flex-1 text-center">Activity Log</h1>
+<div class="flex w-12 items-center justify-end">
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 w-10 bg-transparent text-gray-800 dark:text-gray-200">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 pb-24">
+<!-- Filter Section -->
+<div class="sticky top-16 z-10 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm pt-4 pb-2">
+<!-- Search Bar -->
+<div class="px-4 py-2">
+<label class="flex flex-col min-w-40 h-12 w-full">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+<div class="text-gray-500 dark:text-gray-400 flex border border-r-0 border-gray-300 dark:border-gray-700 bg-white dark:bg-black/20 items-center justify-center pl-4 rounded-l-lg">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-gray-900 dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary border border-l-0 border-gray-300 dark:border-gray-700 bg-white dark:bg-black/20 focus:border-primary/50 h-full placeholder:text-gray-500 dark:placeholder:text-gray-400 px-4 rounded-l-none pl-2 text-base font-normal leading-normal" placeholder="Search by user, action..." value=""/>
+</div>
+</label>
+</div>
+<!-- Chips -->
+<div class="flex gap-2 p-3 overflow-x-auto">
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary/20 dark:bg-primary/30 px-4">
+<p class="text-primary dark:text-red-300 text-sm font-medium leading-normal">All Users</p>
+<span class="material-symbols-outlined text-primary dark:text-red-300 !text-xl">arrow_drop_down</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-gray-200 dark:bg-gray-800 px-4">
+<p class="text-gray-700 dark:text-gray-300 text-sm font-medium leading-normal">All Services</p>
+<span class="material-symbols-outlined text-gray-700 dark:text-gray-300 !text-xl">arrow_drop_down</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-gray-200 dark:bg-gray-800 px-4">
+<p class="text-gray-700 dark:text-gray-300 text-sm font-medium leading-normal">Date Range</p>
+<span class="material-symbols-outlined text-gray-700 dark:text-gray-300 !text-xl">arrow_drop_down</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-gray-200 dark:bg-gray-800 px-4">
+<p class="text-gray-700 dark:text-gray-300 text-sm font-medium leading-normal">Action Type</p>
+<span class="material-symbols-outlined text-gray-700 dark:text-gray-300 !text-xl">arrow_drop_down</span>
+</button>
+</div>
+</div>
+<!-- Log List -->
+<div class="px-4 space-y-2">
+<!-- Section Header -->
+<h4 class="text-gray-500 dark:text-gray-400 text-sm font-bold leading-normal tracking-[0.015em] px-0 py-2">TODAY</h4>
+<!-- List Item - AI Action -->
+<div class="flex items-center gap-3 bg-white dark:bg-black/20 min-h-[72px] p-3 rounded-xl shadow-sm">
+<div class="w-1.5 h-12 rounded-full bg-[#8A2BE2]"></div>
+<div class="flex-1 flex items-center justify-between gap-4">
+<div class="flex flex-col justify-center">
+<p class="text-gray-900 dark:text-white text-base font-medium leading-normal">Service 'Digital Payments' scaled down.</p>
+<p class="text-gray-500 dark:text-gray-400 text-sm font-normal leading-normal">By: AI Optimizer</p>
+</div>
+<div class="shrink-0 text-right">
+<p class="text-gray-500 dark:text-gray-400 text-sm font-normal leading-normal">14:32</p>
+<span class="inline-flex items-center gap-1 text-xs text-[#8A2BE2] dark:text-purple-400 font-semibold">
+<span class="material-symbols-outlined !text-sm">smart_toy</span> AI
+                            </span>
+</div>
+</div>
+</div>
+<!-- List Item - User Action -->
+<div class="flex items-center gap-3 bg-white dark:bg-black/20 min-h-[72px] p-3 rounded-xl shadow-sm">
+<div class="w-1.5 h-12 rounded-full bg-[#007BFF]"></div>
+<div class="flex-1 flex items-center justify-between gap-4">
+<div class="flex flex-col justify-center">
+<p class="text-gray-900 dark:text-white text-base font-medium leading-normal">Manual override on 'Content Delivery'</p>
+<p class="text-gray-500 dark:text-gray-400 text-sm font-normal leading-normal">By: Lerato Khumalo</p>
+</div>
+<div class="shrink-0 text-right">
+<p class="text-gray-500 dark:text-gray-400 text-sm font-normal leading-normal">13:58</p>
+<span class="inline-flex items-center gap-1 text-xs text-[#007BFF] dark:text-blue-400 font-semibold">
+<span class="material-symbols-outlined !text-sm">person</span> User
+                            </span>
+</div>
+</div>
+</div>
+<!-- List Item - AI Action -->
+<div class="flex items-center gap-3 bg-white dark:bg-black/20 min-h-[72px] p-3 rounded-xl shadow-sm">
+<div class="w-1.5 h-12 rounded-full bg-[#8A2BE2]"></div>
+<div class="flex-1 flex items-center justify-between gap-4">
+<div class="flex flex-col justify-center">
+<p class="text-gray-900 dark:text-white text-base font-medium leading-normal">Authentication service restarted.</p>
+<p class="text-gray-500 dark:text-gray-400 text-sm font-normal leading-normal">By: AI Health Monitor</p>
+</div>
+<div class="shrink-0 text-right">
+<p class="text-gray-500 dark:text-gray-400 text-sm font-normal leading-normal">11:15</p>
+<span class="inline-flex items-center gap-1 text-xs text-[#8A2BE2] dark:text-purple-400 font-semibold">
+<span class="material-symbols-outlined !text-sm">smart_toy</span> AI
+                            </span>
+</div>
+</div>
+</div>
+<!-- Section Header -->
+<h4 class="text-gray-500 dark:text-gray-400 text-sm font-bold leading-normal tracking-[0.015em] px-0 py-2 pt-4">YESTERDAY</h4>
+<!-- List Item - User Action -->
+<div class="flex items-center gap-3 bg-white dark:bg-black/20 min-h-[72px] p-3 rounded-xl shadow-sm">
+<div class="w-1.5 h-12 rounded-full bg-[#007BFF]"></div>
+<div class="flex-1 flex items-center justify-between gap-4">
+<div class="flex flex-col justify-center">
+<p class="text-gray-900 dark:text-white text-base font-medium leading-normal">User 'jsmith' password reset.</p>
+<p class="text-gray-500 dark:text-gray-400 text-sm font-normal leading-normal">By: Thabo Mbeki</p>
+</div>
+<div class="shrink-0 text-right">
+<p class="text-gray-500 dark:text-gray-400 text-sm font-normal leading-normal">17:45</p>
+<span class="inline-flex items-center gap-1 text-xs text-[#007BFF] dark:text-blue-400 font-semibold">
+<span class="material-symbols-outlined !text-sm">person</span> User
+                            </span>
+</div>
+</div>
+</div>
+<!-- List Item - User Action -->
+<div class="flex items-center gap-3 bg-white dark:bg-black/20 min-h-[72px] p-3 rounded-xl shadow-sm">
+<div class="w-1.5 h-12 rounded-full bg-[#007BFF]"></div>
+<div class="flex-1 flex items-center justify-between gap-4">
+<div class="flex flex-col justify-center">
+<p class="text-gray-900 dark:text-white text-base font-medium leading-normal">Configuration updated for 'VodaPay'</p>
+<p class="text-gray-500 dark:text-gray-400 text-sm font-normal leading-normal">By: Jane Doe</p>
+</div>
+<div class="shrink-0 text-right">
+<p class="text-gray-500 dark:text-gray-400 text-sm font-normal leading-normal">16:30</p>
+<span class="inline-flex items-center gap-1 text-xs text-[#007BFF] dark:text-blue-400 font-semibold">
+<span class="material-symbols-outlined !text-sm">person</span> User
+                            </span>
+</div>
+</div>
+</div>
+<!-- Empty State Example (commented out) -->
+<!-- 
+                <div class="text-center py-16">
+                    <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-gray-200 dark:bg-gray-800 text-gray-500 dark:text-gray-400">
+                         <span class="material-symbols-outlined !text-4xl">search_off</span>
+                    </div>
+                    <h3 class="mt-4 text-lg font-semibold text-gray-900 dark:text-white">No activity found</h3>
+                    <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Try adjusting your search or filter criteria.</p>
+                </div> 
+                -->
+</div>
+</main>
+<!-- Floating Action Button (FAB) -->
+<div class="fixed bottom-6 right-6 z-20">
+<button class="flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white shadow-lg hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 dark:focus:ring-offset-background-dark">
+<span class="material-symbols-outlined">download</span>
+</button>
+</div>
+</div>
+</body></html>

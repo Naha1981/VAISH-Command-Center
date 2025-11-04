@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vodacom Live Service Monitor</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#e60000",
+                        "background-light": "#f8f5f5",
+                        "background-dark": "#121212",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+                'FILL' 0,
+                'wght' 400,
+                'GRAD' 0,
+                'opsz' 24
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col">
+<!-- Top App Bar -->
+<header class="sticky top-0 z-10 flex items-center bg-background-light/80 dark:bg-background-dark/80 p-4 pb-3 backdrop-blur-sm border-b border-white/10">
+<div class="flex size-10 shrink-0 items-center justify-center">
+<svg class="w-8 h-8 text-primary" fill="currentColor" viewbox="0 0 24 24">
+<path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm-2.5-4.5l-1.41-1.41L11.59 12 8.08 8.41 9.5 7l5 5-5 5z"></path>
+</svg>
+</div>
+<h1 class="text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1">Live Service Monitor</h1>
+<button class="flex items-center gap-2">
+<div class="w-2.5 h-2.5 bg-primary rounded-full"></div>
+<p class="text-primary text-sm font-bold leading-normal tracking-[0.015em] shrink-0">PAUSE</p>
+</button>
+</header>
+<!-- Segmented Buttons / Time Filter -->
+<div class="flex px-4 py-4">
+<div class="flex h-10 flex-1 items-center justify-center rounded-lg bg-white/5 p-1">
+<label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-md px-2 text-white/60 has-[:checked]:bg-white/10 has-[:checked]:text-white text-sm font-medium leading-normal transition-colors">
+<span class="truncate">1H</span>
+<input class="invisible w-0" name="time-filter" type="radio" value="1H"/>
+</label>
+<label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-md px-2 text-white/60 has-[:checked]:bg-white/10 has-[:checked]:text-white text-sm font-medium leading-normal transition-colors">
+<span class="truncate">6H</span>
+<input class="invisible w-0" name="time-filter" type="radio" value="6H"/>
+</label>
+<label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-md px-2 text-white/60 has-[:checked]:bg-white/10 has-[:checked]:text-white text-sm font-medium leading-normal transition-colors">
+<span class="truncate">24H</span>
+<input checked="" class="invisible w-0" name="time-filter" type="radio" value="24H"/>
+</label>
+<label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-md px-2 text-white/60 has-[:checked]:bg-white/10 has-[:checked]:text-white text-sm font-medium leading-normal transition-colors">
+<span class="truncate">7D</span>
+<input class="invisible w-0" name="time-filter" type="radio" value="7D"/>
+</label>
+</div>
+</div>
+<!-- Stats / KPI Cards -->
+<div class="grid grid-cols-2 gap-4 p-4">
+<div class="flex min-w-0 flex-1 flex-col gap-1 rounded-lg p-4 bg-white/5">
+<p class="text-white/60 text-sm font-medium leading-normal">Requests/sec</p>
+<p class="text-white tracking-tight text-2xl font-bold leading-tight">1,482</p>
+<div class="flex-1 mt-2">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 100 20">
+<path d="M 0 15 C 10 15, 20 5, 30 5 C 40 5, 50 12, 60 12 C 70 12, 80 8, 90 8 C 100 8, 100 8, 100 8" fill="none" stroke="#4ade80" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+<div class="flex min-w-0 flex-1 flex-col gap-1 rounded-lg p-4 bg-white/5">
+<p class="text-white/60 text-sm font-medium leading-normal">Avg Latency (ms)</p>
+<p class="text-white tracking-tight text-2xl font-bold leading-tight">120</p>
+<div class="flex-1 mt-2">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 100 20">
+<path d="M 0 5 C 10 5, 20 15, 30 15 C 40 15, 50 8, 60 8 C 70 8, 80 12, 90 12 C 100 12, 100 12, 100 12" fill="none" stroke="#facc15" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+<div class="flex min-w-0 flex-1 flex-col gap-1 rounded-lg p-4 bg-white/5">
+<p class="text-white/60 text-sm font-medium leading-normal">4xx Error Rate</p>
+<p class="text-white tracking-tight text-2xl font-bold leading-tight">0.8%</p>
+<div class="flex-1 mt-2">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 100 20">
+<path d="M 0 12 C 10 12, 20 10, 30 10 C 40 10, 50 18, 60 18 C 70 18, 80 15, 90 15 C 100 15, 100 15, 100 15" fill="none" stroke="#facc15" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+<div class="flex min-w-0 flex-1 flex-col gap-1 rounded-lg p-4 bg-white/5">
+<p class="text-white/60 text-sm font-medium leading-normal">5xx Error Rate</p>
+<p class="text-white tracking-tight text-2xl font-bold leading-tight">0.2%</p>
+<div class="flex-1 mt-2">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 100 20">
+<path d="M 0 18 C 10 18, 20 12, 30 12 C 40 12, 50 15, 60 15 C 70 15, 80 19, 90 19 C 100 19, 100 19, 100 19" fill="none" stroke="#E60000" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+</div>
+<!-- Chart -->
+<div class="flex flex-wrap gap-4 px-4 py-2">
+<div class="flex min-w-72 flex-1 flex-col gap-2 rounded-lg bg-white/5 p-4">
+<p class="text-white text-base font-medium leading-normal">Latency vs. Error Rates</p>
+<div class="flex items-baseline gap-2">
+<p class="text-white tracking-tight text-[32px] font-bold leading-tight truncate">120ms</p>
+<p class="text-amber-400 text-sm font-medium leading-normal">+1.2%</p>
+</div>
+<div class="flex min-h-[180px] flex-1 flex-col gap-4 py-4">
+<div class="relative h-48">
+<svg class="absolute inset-0" fill="none" height="100%" preserveaspectratio="none" viewbox="0 0 400 150" width="100%" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 109 C40 109, 40 21, 80 21 C120 21, 120 93, 160 93 C200 93, 200 61, 240 61 C280 61, 280 121, 320 121 C360 121, 360 1, 400 1" stroke="#facc15" stroke-linecap="round" stroke-width="2.5"></path>
+<path d="M0 130 C40 130, 40 140, 80 140 C120 140, 120 125, 160 125 C200 125, 200 135, 240 135 C280 135, 280 145, 320 145 C360 145, 360 148, 400 148" stroke="#E60000" stroke-linecap="round" stroke-width="2.5"></path>
+</svg>
+</div>
+<div class="flex justify-between">
+<p class="text-white/40 text-xs font-bold leading-normal">24H ago</p>
+<p class="text-white/40 text-xs font-bold leading-normal">18H</p>
+<p class="text-white/40 text-xs font-bold leading-normal">12H</p>
+<p class="text-white/40 text-xs font-bold leading-normal">6H</p>
+<p class="text-white/40 text-xs font-bold leading-normal">Now</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Section Header: Error Hotspots -->
+<h2 class="text-white text-lg font-bold leading-tight tracking-[-0.015em] px-4 pb-2 pt-4">Error Hotspots (Last 24 Hours)</h2>
+<!-- Heatmap -->
+<div class="px-4 py-2">
+<div class="flex flex-col gap-2 rounded-lg bg-white/5 p-4">
+<div class="flex gap-4">
+<div class="flex flex-col gap-1.5 text-xs text-white/40 font-medium pt-5">
+<p>Mon</p><p>Tue</p><p>Wed</p><p>Thu</p><p>Fri</p><p>Sat</p><p>Sun</p>
+</div>
+<div class="flex-1 grid grid-cols-12 gap-1.5">
+<div class="text-xs text-white/40 font-medium text-center">00</div><div class="text-xs text-white/40 font-medium text-center">02</div><div class="text-xs text-white/40 font-medium text-center">04</div><div class="text-xs text-white/40 font-medium text-center">06</div><div class="text-xs text-white/40 font-medium text-center">08</div><div class="text-xs text-white/40 font-medium text-center">10</div><div class="text-xs text-white/40 font-medium text-center">12</div><div class="text-xs text-white/40 font-medium text-center">14</div><div class="text-xs text-white/40 font-medium text-center">16</div><div class="text-xs text-white/40 font-medium text-center">18</div><div class="text-xs text-white/40 font-medium text-center">20</div><div class="text-xs text-white/40 font-medium text-center">22</div>
+<!-- Dummy heatmap data cells -->
+<div class="aspect-square rounded bg-white/5"></div><div class="aspect-square rounded bg-white/5"></div><div class="aspect-square rounded bg-white/10"></div><div class="aspect-square rounded bg-white/5"></div><div class="aspect-square rounded bg-primary/20"></div><div class="aspect-square rounded bg-primary/40"></div><div class="aspect-square rounded bg-primary/60"></div><div class="aspect-square rounded bg-primary/40"></div><div class="aspect-square rounded bg-primary"></div><div class="aspect-square rounded bg-primary/60"></div><div class="aspect-square rounded bg-primary/20"></div><div class="aspect-square rounded bg-white/10"></div>
+<div class="aspect-square rounded bg-white/5"></div><div class="aspect-square rounded bg-white/5"></div><div class="aspect-square rounded bg-white/5"></div><div class="aspect-square rounded bg-white/10"></div><div class="aspect-square rounded bg-primary/20"></div><div class="aspect-square rounded bg-primary/40"></div><div class="aspect-square rounded bg-primary/60"></div><div class="aspect-square rounded bg-primary/40"></div><div class="aspect-square rounded bg-primary/40"></div><div class="aspect-square rounded bg-primary/20"></div><div class="aspect-square rounded bg-white/10"></div><div class="aspect-square rounded bg-white/5"></div>
+<div class="aspect-square rounded bg-white/5"></div><div class="aspect-square rounded bg-white/5"></div><div class="aspect-square rounded bg-white/5"></div><div class="aspect-square rounded bg-white/5"></div><div class="aspect-square rounded bg-white/10"></div><div class="aspect-square rounded bg-primary/20"></div><div class="aspect-square rounded bg-primary/20"></div><div class="aspect-square rounded bg-white/10"></div><div class="aspect-square rounded bg-white/10"></div><div class="aspect-square rounded bg-white/5"></div><div class="aspect-square rounded bg-white/5"></div><div class="aspect-square rounded bg-white/5"></div>
+<div class="aspect-square rounded bg-white/5"></div><div class="aspect-square rounded bg-white/5"></div><div class="aspect-square rounded bg-white/5"></div><div class="aspect-square rounded bg-white/5"></div><div class="aspect-square rounded bg-white/10"></div><div class="aspect-square rounded bg-white/10"></div><div class="aspect-square rounded bg-white/10"></div><div class="aspect-square rounded bg-white/10"></div><div class="aspect-square rounded bg-white/5"></div><div class="aspect-square rounded bg-white/5"></div><div class="aspect-square rounded bg-white/5"></div><div class="aspect-square rounded bg-white/5"></div>
+<div class="aspect-square rounded bg-white/5"></div><div class="aspect-square rounded bg-white/5"></div><div class="aspect-square rounded bg-white/10"></div><div class="aspect-square rounded bg-white/5"></div><div class="aspect-square rounded bg-primary/20"></div><div class="aspect-square rounded bg-primary/40"></div><div class="aspect-square rounded bg-primary/40"></div><div class="aspect-square rounded bg-primary/20"></div><div class="aspect-square rounded bg-primary/60"></div><div class="aspect-square rounded bg-primary/40"></div><div class="aspect-square rounded bg-primary/20"></div><div class="aspect-square rounded bg-white/10"></div>
+<div class="aspect-square rounded bg-white/5"></div><div class="aspect-square rounded bg-white/5"></div><div class="aspect-square rounded bg-white/5"></div><div class="aspect-square rounded bg-white/5"></div><div class="aspect-square rounded bg-white/10"></div><div class="aspect-square rounded bg-white/10"></div><div class="aspect-square rounded bg-white/10"></div><div class="aspect-square rounded bg-white/5"></div><div class="aspect-square rounded bg-white/5"></div><div class="aspect-square rounded bg-white/5"></div><div class="aspect-square rounded bg-white/5"></div><div class="aspect-square rounded bg-white/5"></div>
+<div class="aspect-square rounded bg-white/5"></div><div class="aspect-square rounded bg-white/5"></div><div class="aspect-square rounded bg-white/10"></div><div class="aspect-square rounded bg-white/5"></div><div class="aspect-square rounded bg-primary/20"></div><div class="aspect-square rounded bg-primary/40"></div><div class="aspect-square rounded bg-primary/20"></div><div class="aspect-square rounded bg-primary/20"></div><div class="aspect-square rounded bg-primary/40"></div><div class="aspect-square rounded bg-primary/20"></div><div class="aspect-square rounded bg-primary/20"></div><div class="aspect-square rounded bg-white/10"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Section Header: Service Status -->
+<h2 class="text-white text-lg font-bold leading-tight tracking-[-0.015em] px-4 pb-2 pt-4">Service Status</h2>
+<!-- Service Status List -->
+<div class="flex flex-col gap-2 px-4 pb-8">
+<div class="flex items-center gap-4 rounded-lg bg-white/5 p-4">
+<div class="w-3 h-3 bg-green-500 rounded-full shrink-0"></div>
+<div class="flex-1">
+<p class="text-white font-medium">Authentication API</p>
+<p class="text-white/60 text-sm">All systems operational.</p>
+</div>
+<p class="text-green-400 text-sm font-bold">99.9%</p>
+</div>
+<div class="flex items-center gap-4 rounded-lg bg-white/5 p-4">
+<div class="w-3 h-3 bg-green-500 rounded-full shrink-0"></div>
+<div class="flex-1">
+<p class="text-white font-medium">Billing Service</p>
+<p class="text-white/60 text-sm">All systems operational.</p>
+</div>
+<p class="text-green-400 text-sm font-bold">99.8%</p>
+</div>
+<div class="flex items-center gap-4 rounded-lg bg-white/5 p-4">
+<div class="w-3 h-3 bg-amber-400 rounded-full shrink-0"></div>
+<div class="flex-1">
+<p class="text-white font-medium">User Profile Service</p>
+<p class="text-white/60 text-sm">Increased latency detected.</p>
+</div>
+<p class="text-amber-400 text-sm font-bold">98.2%</p>
+</div>
+<div class="flex items-center gap-4 rounded-lg bg-white/5 p-4">
+<div class="w-3 h-3 bg-primary rounded-full shrink-0"></div>
+<div class="flex-1">
+<p class="text-white font-medium">Notification Gateway</p>
+<p class="text-white/60 text-sm">Partial service outage.</p>
+</div>
+<p class="text-primary text-sm font-bold">87.4%</p>
+</div>
+</div>
+</div>
+</body></html>

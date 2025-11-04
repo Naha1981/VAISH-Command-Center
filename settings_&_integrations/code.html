@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vodacom Command Center - Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#e60000",
+              "background-light": "#f8f5f5",
+              "background-dark": "#230f0f",
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<!-- Top App Bar -->
+<div class="flex items-center p-4 pb-2 justify-between bg-background-light dark:bg-background-dark sticky top-0 z-10 border-b border-gray-200/10 dark:border-gray-700/50">
+<div class="text-gray-800 dark:text-white flex size-12 shrink-0 items-center justify-start">
+<span class="material-symbols-outlined text-2xl">arrow_back</span>
+</div>
+<h2 class="text-gray-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center -ml-12">Settings</h2>
+</div>
+<!-- Tabs -->
+<div class="pb-3 bg-background-light dark:bg-background-dark sticky top-[72px] z-10">
+<div class="flex border-b border-gray-300 dark:border-gray-700/80 px-4 justify-between">
+<a class="flex flex-col items-center justify-center border-b-[3px] border-b-primary text-gray-900 dark:text-white pb-[13px] pt-4 flex-1" href="#">
+<p class="text-sm font-bold leading-normal tracking-[0.015em]">Users</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-gray-500 dark:text-gray-400 pb-[13px] pt-4 flex-1" href="#">
+<p class="text-sm font-bold leading-normal tracking-[0.015em]">Integrations</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-gray-500 dark:text-gray-400 pb-[13px] pt-4 flex-1" href="#">
+<p class="text-sm font-bold leading-normal tracking-[0.015em]">Alerts</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-gray-500 dark:text-gray-400 pb-[13px] pt-4 flex-1" href="#">
+<p class="text-sm font-bold leading-normal tracking-[0.015em]">AI</p>
+</a>
+</div>
+</div>
+<div class="flex flex-col flex-1 px-4 py-3 space-y-6">
+<!-- Search Bar -->
+<label class="flex flex-col min-w-40 h-12 w-full">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+<div class="text-gray-500 dark:text-gray-400 flex border-none bg-gray-200 dark:bg-black/20 items-center justify-center pl-4 rounded-l-lg border-r-0">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-r-lg text-gray-900 dark:text-white focus:outline-0 focus:ring-0 border-none bg-gray-200 dark:bg-black/20 h-full placeholder:text-gray-500 dark:placeholder:text-gray-400 px-4 pl-2 text-base font-normal leading-normal" placeholder="Search for users" value=""/>
+</div>
+</label>
+<!-- User List -->
+<div class="space-y-2">
+<div class="flex items-center gap-4 min-h-[72px] py-2 justify-between">
+<div class="flex items-center gap-4">
+<img class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-14 w-14" data-alt="Avatar for Jane Doe" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGhVtdjItVq48Vr_J6qSlmezSpSGaR6OCxrlMQjgB1xPVgDaFXInlJftyCMg56zq5S10zkVjqCTNe7vhQwXAawq486wwTILw6PcPExDsRh15uzd_7IB_yMcfD1PLww3zaqjqha64oV9JN5QJtEyOMlC4UEBfqyLdKZ0LwEPzhygcO-B3uR1ho9rxQCYGF0jI83V-b-rq27MKmnT6uy4B8pB5WoTrILcDRUo9x0pDaY8NPPwenO-_8h86MmRjAL_hCEg_LXM3wDauE"/>
+<div class="flex flex-col justify-center">
+<p class="text-gray-900 dark:text-white text-base font-medium leading-normal line-clamp-1">Jane Doe</p>
+<p class="text-gray-500 dark:text-gray-400 text-sm font-normal leading-normal line-clamp-2">Admin</p>
+</div>
+</div>
+<div class="shrink-0">
+<button class="text-primary text-base font-medium leading-normal px-4 py-2 rounded-lg bg-primary/10 dark:bg-primary/20">Edit</button>
+</div>
+</div>
+<div class="flex items-center gap-4 min-h-[72px] py-2 justify-between">
+<div class="flex items-center gap-4">
+<img class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-14 w-14" data-alt="Avatar for John Smith" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbL5NgwoQZjhxLftABZK0VqoBwFNqcdPOKRfdj3q5Gw8t5yUCaPZUwnYrYAB_w2vDytTKHhZtBRE00n2DjMwdA6WJE9FGqTNrGqDlDfyoxgX1J68rMohitN1CaLEPIHQoKZOL3PnKXTSkjrYHJc-NXsSooZWAhHVg8n_wwLDnxJtXz7dG6oszFfmbxr8HgrrL0Ik1eVgTmhWa4k5iGblOHi7-b_HbuniWrhmiGe6E_JMzdLykFktUgO8fbmqwyRVivrs5ZD9JRTEI"/>
+<div class="flex flex-col justify-center">
+<p class="text-gray-900 dark:text-white text-base font-medium leading-normal line-clamp-1">John Smith</p>
+<p class="text-gray-500 dark:text-gray-400 text-sm font-normal leading-normal line-clamp-2">Editor</p>
+</div>
+</div>
+<div class="shrink-0">
+<button class="text-primary text-base font-medium leading-normal px-4 py-2 rounded-lg bg-primary/10 dark:bg-primary/20">Edit</button>
+</div>
+</div>
+<div class="flex items-center gap-4 min-h-[72px] py-2 justify-between">
+<div class="flex items-center gap-4">
+<img class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-14 w-14" data-alt="Avatar for Emily White" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUQOciEX6cSGHQcgV8DOzRDEZDEnDY2DurPydo-vN_xNxp4CkLP-g0TKGD6RkHvjAT21uSHYyz-CZy4ASE1JbUBGmW7--OddWeLoa4V0JyvZmssX0AM2Y1H-q6vEqnI9fMZEP7ygbhdBBplK4VSus4056btds3wKGMQtZjQRvJU6nBrhLCVzLbCb8u5zWLF6mtC-gL6l6WRj1cVb-P4b2DF1qTsNT0nh9tV8vyfdOtpVeIbHFdQG4vHlRYGhsvEUXMibETy-cpcrU"/>
+<div class="flex flex-col justify-center">
+<p class="text-gray-900 dark:text-white text-base font-medium leading-normal line-clamp-1">Emily White</p>
+<p class="text-gray-500 dark:text-gray-400 text-sm font-normal leading-normal line-clamp-2">Viewer</p>
+</div>
+</div>
+<div class="shrink-0">
+<button class="text-primary text-base font-medium leading-normal px-4 py-2 rounded-lg bg-primary/10 dark:bg-primary/20">Edit</button>
+</div>
+</div>
+<div class="flex items-center gap-4 min-h-[72px] py-2 justify-between">
+<div class="flex items-center gap-4">
+<img class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-14 w-14" data-alt="Avatar for Michael Brown" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBS07kWu0R70DR4qVSL33_cQyRRejwP1q3twwuJkAyouAxOnQox67z03ZrXcd-QJoZb_SI3jdEUT9A3j_dg8Q0BvlCAi9rOzb4b6ycTIh6aRCkq-9ZVnUa61rth1P4PHTAhgm2wZS6XUp5gfuO5nFQQwSc7KqgyYMyvcGwqyO6aRZ94_5tECv8NyLBZdNPn47sqO59QRv0ivzNrUhzSWHWueM8qP-uBrnSYCXerYg5sawQw1JHrmBvaiUiJcw-sxHHK1CwutTlPaLA"/>
+<div class="flex flex-col justify-center">
+<p class="text-gray-900 dark:text-white text-base font-medium leading-normal line-clamp-1">Michael Brown</p>
+<p class="text-gray-500 dark:text-gray-400 text-sm font-normal leading-normal line-clamp-2">Editor</p>
+</div>
+</div>
+<div class="shrink-0">
+<button class="text-primary text-base font-medium leading-normal px-4 py-2 rounded-lg bg-primary/10 dark:bg-primary/20">Edit</button>
+</div>
+</div>
+</div>
+<div class="h-24"></div> <!-- Spacer for floating action button -->
+</div>
+<!-- Floating Action Button -->
+<div class="fixed bottom-6 right-6">
+<button class="flex items-center justify-center w-16 h-16 bg-primary rounded-full shadow-lg text-white">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+</div>
+</div>
+</body></html>

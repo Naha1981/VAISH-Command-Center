@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vodacom Automated Fixes Console</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#E60000",
+                        "background-light": "#F5F5F7",
+                        "background-dark": "#111111",
+                        "success": "#28A745",
+                        "warning": "#FFC107",
+                        "error": "#DC3545"
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+          font-variation-settings:
+          'FILL' 0,
+          'wght' 400,
+          'GRAD' 0,
+          'opsz' 24
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<!-- Top App Bar -->
+<header class="sticky top-0 z-10 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm">
+<div class="flex items-center p-4 justify-between border-b border-zinc-200 dark:border-zinc-800">
+<div class="flex size-10 shrink-0 items-center justify-center">
+<svg fill="none" height="25" viewbox="0 0 32 25" width="32" xmlns="http://www.w3.org/2000/svg">
+<path d="M15.9961 0.521484C7.43652 0.521484 0.521484 5.92578 0.521484 12.5C0.521484 19.0742 7.43652 24.4785 15.9961 24.4785C24.5557 24.4785 31.4707 19.0742 31.4707 12.5C31.4707 5.92578 24.5557 0.521484 15.9961 0.521484ZM22.585 15.3564C21.6523 14.4814 20.3555 13.9219 18.9199 13.9219C17.541 13.9219 16.2441 14.4814 15.2559 15.4141L15.9404 16.1553C16.6816 15.5391 17.7314 15.1484 18.9199 15.1484C19.9697 15.1484 20.8447 15.5391 21.5293 16.2236L20.8447 16.9648C20.1035 16.3486 19.2285 16.0156 18.2959 16.0156C16.5928 16.0156 15.1416 17.3691 15.1416 19.1865C15.1416 20.9473 16.5352 22.3584 18.2959 22.3584C19.5352 22.3584 20.585 21.8418 21.2129 20.9668L21.9541 21.708C20.958 22.8965 19.6611 23.5811 18.2959 23.5811C15.8613 23.5811 13.9785 21.6416 13.9785 19.1865C13.9785 16.7314 15.8613 14.792 18.2959 14.792C19.9414 14.792 21.2949 15.4766 22.2832 16.4648L22.585 15.3564ZM12.75 14.0938C12.4482 14.0938 12.1465 14.0361 11.8447 13.9785L12.0166 13.2939C12.2617 13.3516 12.5068 13.4092 12.75 13.4092C13.5479 13.4092 14.1641 12.7812 14.1641 11.9834C14.1641 11.1279 13.4902 10.5117 12.6348 10.5117H11.7871L11.5986 9.77051H12.6348C13.2051 9.77051 13.708 9.37988 13.708 8.87695C13.708 8.37402 13.2627 7.9834 12.75 7.9834C12.4482 7.9834 12.2031 8.04102 11.958 8.09863L11.7695 7.35742C12.0713 7.3 12.4482 7.24219 12.75 7.24219C13.9961 7.24219 14.8711 8.04102 14.8711 8.87695C14.8711 9.56152 14.3984 10.1211 13.708 10.293L13.7656 10.5117H13.708L14.9854 12.041C14.6836 12.9736 13.8281 14.0938 12.75 14.0938Z" fill="#E60000"></path>
+</svg>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-tight text-zinc-900 dark:text-white flex-1 text-center">Automated Fixes Console</h2>
+<div class="flex w-10 items-center justify-end">
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 w-10 bg-transparent text-zinc-600 dark:text-zinc-300 gap-2 text-base font-bold leading-normal tracking-[0.015em] min-w-0 p-0 hover:bg-zinc-200 dark:hover:bg-zinc-800">
+<span class="material-symbols-outlined">search</span>
+</button>
+</div>
+</div>
+<div class="px-4 py-3 border-b border-zinc-200 dark:border-zinc-800">
+<div class="flex items-center gap-2">
+<div class="w-2.5 h-2.5 rounded-full bg-success"></div>
+<p class="text-sm font-normal text-zinc-600 dark:text-zinc-400">System Status: <span class="font-bold text-success">Normal</span></p>
+</div>
+</div>
+</header>
+<main class="flex-1 px-4 py-6">
+<!-- Manual Override Action Panel -->
+<section class="mb-8">
+<h3 class="text-lg font-bold leading-tight tracking-tight text-zinc-900 dark:text-white pb-3">Manual Overrides</h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-14 px-5 bg-primary text-white text-base font-bold leading-normal tracking-[0.015em] w-full">
+<span class="material-symbols-outlined mr-2">restart_alt</span>
+<span class="truncate">Restart Service</span>
+</button>
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-14 px-5 bg-zinc-200 dark:bg-zinc-800 text-zinc-900 dark:text-white text-base font-bold leading-normal tracking-[0.015em] w-full">
+<span class="material-symbols-outlined mr-2">route</span>
+<span class="truncate">Reroute Traffic</span>
+</button>
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-14 px-5 bg-zinc-200 dark:bg-zinc-800 text-zinc-900 dark:text-white text-base font-bold leading-normal tracking-[0.015em] w-full">
+<span class="material-symbols-outlined mr-2">cleaning_services</span>
+<span class="truncate">Clear Cache</span>
+</button>
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-14 px-5 bg-transparent text-warning text-base font-bold leading-normal tracking-[0.015em] w-full ring-2 ring-inset ring-warning">
+<span class="material-symbols-outlined mr-2">electric_bolt</span>
+<span class="truncate">Simulate Outage</span>
+</button>
+<div class="sm:col-span-2">
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-14 px-5 bg-zinc-200 dark:bg-zinc-800 text-zinc-400 dark:text-zinc-600 text-base font-bold leading-normal tracking-[0.015em] w-full relative group">
+<span class="material-symbols-outlined mr-2">lock</span>
+<span class="truncate">Full System Reset</span>
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 hidden group-hover:block px-2 py-1 bg-zinc-900 text-white text-xs rounded-md whitespace-nowrap">
+                                Requires Admin Permissions
+                            </div>
+</button>
+</div>
+</div>
+</section>
+<!-- Real-time Log Feed -->
+<section>
+<h3 class="text-lg font-bold leading-tight tracking-tight text-zinc-900 dark:text-white pb-3">Real-time Log</h3>
+<div class="space-y-3">
+<!-- Log Item -->
+<div class="bg-white dark:bg-zinc-900 p-4 rounded-lg border border-zinc-200 dark:border-zinc-800">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-sm font-bold text-zinc-900 dark:text-white">CACHE CLEARED: Auth Service</p>
+<p class="text-xs text-zinc-500 dark:text-zinc-400">14:32:05 | 28 AUG 2024</p>
+</div>
+<div class="flex items-center gap-1.5 bg-success/10 text-success text-xs font-bold px-2 py-1 rounded-full">
+<span class="material-symbols-outlined" style="font-size: 14px;">check_circle</span>
+<span>SUCCESS</span>
+</div>
+</div>
+</div>
+<!-- Log Item -->
+<div class="bg-white dark:bg-zinc-900 p-4 rounded-lg border border-zinc-200 dark:border-zinc-800">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-sm font-bold text-zinc-900 dark:text-white">TRAFFIC REROUTED: API Gateway</p>
+<p class="text-xs text-zinc-500 dark:text-zinc-400">14:31:58 | 28 AUG 2024</p>
+</div>
+<div class="flex items-center gap-1.5 bg-success/10 text-success text-xs font-bold px-2 py-1 rounded-full">
+<span class="material-symbols-outlined" style="font-size: 14px;">check_circle</span>
+<span>SUCCESS</span>
+</div>
+</div>
+</div>
+<!-- Log Item -->
+<div class="bg-white dark:bg-zinc-900 p-4 rounded-lg border border-zinc-200 dark:border-zinc-800">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-sm font-bold text-zinc-900 dark:text-white">SERVICE RESTART: Login Service</p>
+<p class="text-xs text-zinc-500 dark:text-zinc-400">14:29:12 | 28 AUG 2024</p>
+</div>
+<div class="flex items-center gap-1.5 bg-error/10 text-error text-xs font-bold px-2 py-1 rounded-full">
+<span class="material-symbols-outlined" style="font-size: 14px;">cancel</span>
+<span>FAILED</span>
+</div>
+</div>
+</div>
+<!-- Log Item -->
+<div class="bg-white dark:bg-zinc-900 p-4 rounded-lg border border-zinc-200 dark:border-zinc-800">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-sm font-bold text-zinc-900 dark:text-white">OUTAGE SIMULATION STARTED</p>
+<p class="text-xs text-zinc-500 dark:text-zinc-400">14:25:00 | 28 AUG 2024</p>
+</div>
+<div class="flex items-center gap-1.5 bg-warning/10 text-warning text-xs font-bold px-2 py-1 rounded-full">
+<span class="material-symbols-outlined" style="font-size: 14px;">hourglass_top</span>
+<span>IN PROGRESS</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+<!-- Confirmation Modal -->
+<div class="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4" id="confirmation-modal">
+<div class="bg-background-light dark:bg-background-dark w-full max-w-sm rounded-xl p-6 text-center shadow-2xl">
+<div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 text-primary mb-4">
+<span class="material-symbols-outlined" style="font-size: 40px;">restart_alt</span>
+</div>
+<h3 class="text-xl font-bold text-zinc-900 dark:text-white">Confirm Service Restart</h3>
+<p class="text-zinc-600 dark:text-zinc-400 mt-2 mb-6">You are about to restart the primary authentication service. This may cause a brief service interruption for users.</p>
+<div class="flex flex-col gap-3">
+<button class="flex w-full items-center justify-center rounded-lg h-12 px-5 bg-primary text-white text-base font-bold">
+                    Confirm Restart
+                </button>
+<button class="flex w-full items-center justify-center rounded-lg h-12 px-5 bg-zinc-200 dark:bg-zinc-800 text-zinc-900 dark:text-white text-base font-bold">
+                    Cancel
+                </button>
+</div>
+</div>
+</div>
+</body></html>

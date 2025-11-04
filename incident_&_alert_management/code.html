@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vodacom Incident Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#e60000",
+                        "background-light": "#f8f5f5",
+                        "background-dark": "#230f0f",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col">
+<!-- Top App Bar -->
+<div class="flex items-center bg-white dark:bg-black/30 p-4 pb-2 justify-between sticky top-0 z-10 shadow-sm">
+<div class="flex size-10 shrink-0 items-center justify-center">
+<svg fill="none" height="28" viewbox="0 0 24 24" width="28" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 2C8.832 2 6.222 4.417 6.023 7.502C5.952 8.528 5.618 9.5 5.068 10.316C3.932 12.003 3.932 14.247 5.068 15.934C5.618 16.75 5.952 17.722 6.023 18.748C6.222 21.833 8.832 24.25 12 24.25C15.168 24.25 17.778 21.833 17.977 18.748C18.048 17.722 18.382 16.75 18.932 15.934C20.068 14.247 20.068 12.003 18.932 10.316C18.382 9.5 18.048 8.528 17.977 7.502C17.778 4.417 15.168 2 12 2Z" fill="#E60000"></path>
+</svg>
+</div>
+<h2 class="text-black dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Incident Management</h2>
+<div class="flex w-10 items-center justify-end">
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 bg-transparent text-black dark:text-white gap-2 text-base font-bold leading-normal tracking-[0.015em] min-w-0 p-0">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</div>
+<!-- Search Bar -->
+<div class="px-4 py-3 bg-white dark:bg-black/30 sticky top-[68px] z-10">
+<label class="flex flex-col min-w-40 h-12 w-full">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+<div class="text-gray-500 dark:text-gray-400 flex border-none bg-gray-100 dark:bg-background-dark items-center justify-center pl-4 rounded-l-lg border-r-0">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-r-lg text-black dark:text-white focus:outline-0 focus:ring-0 border-none bg-gray-100 dark:bg-background-dark focus:border-none h-full placeholder:text-gray-500 dark:placeholder:text-gray-400 px-4 pl-2 text-base font-normal leading-normal" placeholder="Search by Incident ID, keyword..." value=""/>
+</div>
+</label>
+</div>
+<!-- Chips -->
+<div class="flex gap-3 p-4 pt-1 overflow-x-auto bg-white dark:bg-black/30">
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary/20 pl-4 pr-2">
+<p class="text-primary text-sm font-medium leading-normal">Service</p>
+<span class="material-symbols-outlined text-primary text-base">expand_more</span>
+</button>
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-full bg-gray-100 dark:bg-background-dark pl-4 pr-2">
+<p class="text-black dark:text-white text-sm font-medium leading-normal">Severity</p>
+<span class="material-symbols-outlined text-black dark:text-white text-base">expand_more</span>
+</button>
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-full bg-gray-100 dark:bg-background-dark pl-4 pr-2">
+<p class="text-black dark:text-white text-sm font-medium leading-normal">Status</p>
+<span class="material-symbols-outlined text-black dark:text-white text-base">expand_more</span>
+</button>
+</div>
+<!-- Meta Text -->
+<p class="text-gray-500 dark:text-gray-400 text-sm font-normal leading-normal pb-3 pt-4 px-4">Last updated: Just now</p>
+<!-- Incident Cards -->
+<div class="flex flex-col gap-4 px-4 pb-24">
+<!-- Card 1: Critical -->
+<div class="flex items-stretch justify-between gap-3 rounded-xl bg-white dark:bg-background-dark p-4 shadow-sm">
+<div class="w-1.5 rounded-full bg-primary"></div>
+<div class="flex flex-1 flex-col gap-3">
+<div class="flex flex-col gap-1">
+<p class="text-primary text-sm font-bold leading-normal">Critical</p>
+<p class="text-black dark:text-white text-base font-bold leading-tight">INC-12345: Network Outage in Midrand</p>
+<p class="text-gray-500 dark:text-gray-400 text-sm font-normal leading-normal">Service: VodaPay Gateway | Opened: 15 mins ago</p>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-8 px-4 bg-primary text-white text-sm font-medium leading-normal">
+<span class="truncate">Assign</span>
+</button>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-8 px-4 bg-gray-200 dark:bg-white/10 text-black dark:text-white text-sm font-medium leading-normal">
+<span class="truncate">Details</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 2: Acknowledged -->
+<div class="flex items-stretch justify-between gap-3 rounded-xl bg-white dark:bg-background-dark p-4 shadow-sm">
+<div class="w-1.5 rounded-full bg-amber-500"></div>
+<div class="flex flex-1 flex-col gap-3">
+<div class="flex flex-col gap-1">
+<p class="text-amber-500 text-sm font-bold leading-normal">Acknowledged</p>
+<p class="text-black dark:text-white text-base font-bold leading-tight">INC-12344: API Latency on M-Pesa</p>
+<p class="text-gray-500 dark:text-gray-400 text-sm font-normal leading-normal">Service: M-Pesa | Opened: 45 mins ago</p>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-8 px-4 bg-gray-200 dark:bg-white/10 text-black dark:text-white text-sm font-medium leading-normal">
+<span class="truncate">Resolve</span>
+</button>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-8 px-4 bg-gray-200 dark:bg-white/10 text-black dark:text-white text-sm font-medium leading-normal">
+<span class="truncate">Details</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 3: Resolved -->
+<div class="flex items-stretch justify-between gap-3 rounded-xl bg-white dark:bg-background-dark p-4 shadow-sm">
+<div class="w-1.5 rounded-full bg-green-500"></div>
+<div class="flex flex-1 flex-col gap-3">
+<div class="flex flex-col gap-1">
+<p class="text-green-500 text-sm font-bold leading-normal">Resolved</p>
+<p class="text-black dark:text-white text-base font-bold leading-tight">INC-12342: Just-for-You SMS Delay</p>
+<p class="text-gray-500 dark:text-gray-400 text-sm font-normal leading-normal">Service: Core SMS | Opened: 3 hours ago</p>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-8 px-4 bg-gray-200 dark:bg-white/10 text-black dark:text-white text-sm font-medium leading-normal">
+<span class="truncate">Details</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Floating Action Button -->
+<div class="fixed bottom-6 right-6">
+<button class="flex size-14 cursor-pointer items-center justify-center overflow-hidden rounded-full bg-primary text-white shadow-lg">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+</div>
+</div>
+</body></html>
